@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tarun Kumar — Still becoming</title>
+    <meta name="description" content="A personal corner of the internet. Tarun Kumar, from Noida: what I'm learning, what I'm building, and who I'm becoming." />
+    <meta name="author" content="Tarun Kumar" />
+    <link rel="canonical" href="https://solo-ktarun.vercel.app/" />
+    <meta name="theme-color" content="#0e0a08" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- what people see when the link is shared -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://solo-ktarun.vercel.app/" />
+    <meta property="og:site_name" content="Tarun Kumar" />
+    <meta property="og:title" content="Tarun Kumar — Still becoming" />
+    <meta property="og:description" content="Still learning, still building, and nowhere near finished." />
+    <meta property="og:image" content="https://solo-ktarun.vercel.app/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The name Tarun, its last letter still made of dust, beside a blurred mirror photo that turns into particles" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      /* the right colours before anything is drawn */
+      (function (d) {
+        var t; try { t = localStorage.getItem('theme'); } catch (e) { /* private window */ }
+        d.dataset.theme = t || d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var bar = document.querySelector('meta[name=theme-color]'), back = d.dataset.theme === 'dark' ? '#0e0a08' : '#f1f4f6';
+        d.style.background = back; if (bar) bar.content = back;
+      })(document.documentElement);
+    </script>
+    <link rel="preload" href="/src/assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <canvas id="first-dust" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <script>
+      /* on slow internet: a little loose dust while the page itself is still on its way */
+      (function (c) {
+        var g = c.getContext('2d'), dark = document.documentElement.dataset.theme === 'dark', still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+        var w = c.width = innerWidth, h = c.height = innerHeight, n = Math.min(260, w * h / 4200), dots = [];
+        for (var i = 0; i < n; i++) dots.push([Math.random() * w, Math.random() * h, Math.random() * 6.28, i % 4 ? (dark ? '#f4ead9' : '#0d151a') : (dark ? '#ff7b3a' : '#0c5a8d'), 0.7 + Math.random()]);
+        (function draw(now) {
+          if (!c.isConnected) return;
+          var t = (now - t0) / 1000; g.clearRect(0, 0, w, h); g.globalAlpha = Math.max(0, Math.min(1, (t - 0.4) / 1.5)) * 0.5;
+          dots.forEach(function (d) { g.fillStyle = d[3]; g.fillRect(d[0] + Math.sin(t * 0.3 + d[2]) * 9, d[1] + Math.cos(t * 0.24 + d[2]) * 9, d[4], d[4]); });
+          if (!still || t < 2) requestAnimationFrame(draw);
+        })(t0);
+      })(document.getElementById('first-dust'));
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
