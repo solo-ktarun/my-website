@@ -2,6 +2,10 @@
   "name": "solo-ktarun",
   "private": true,
   "version": "3.0.0",
+  "description": "Tarun Kumar's personal website: one page, one scroll, still becoming.",
+  "homepage": "https://solo-ktarun.vercel.app",
+  "author": "Tarun Kumar",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=22.12"

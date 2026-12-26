@@ -1,0 +1,19 @@
+Copyright (c) 2026 Tarun Kumar
+
+All rights reserved.
+
+No permission is granted to copy, modify, distribute, sublicense, publish, or commercially exploit this software or its contents without prior written permission from the copyright holder.
+
+This is a private repository. Being given access to it, or being able to see the finished website, does not constitute a license to reuse or redistribute the work.
+
+"Contents" includes the code, design, texts, stories, photographs, portraits, and the 3D figure of Tarun Kumar.
+
+Third-party material
+
+The following is not owned by Tarun Kumar and is not covered by this notice. It stays under the terms of its own owners:
+
+- Fonts: Faculty Glyphic and Hanken Grotesk, SIL Open Font License 1.1 (see src/assets/fonts/OFL.txt)
+- Soundtrack: src/assets/soundtrack.mp3, all rights reserved by its owners
+- Logos: Instagram, GitHub, and Discord, trademarks of their owners
+- Map data: Natural Earth, public domain
+- Packages installed through npm, each under its own license

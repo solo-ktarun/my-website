@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+/* Wide or tall is about the shape of the screen, as it is for the particles. */
+@custom-variant wide (@media (min-aspect-ratio: 9/10));
+@custom-variant low (@media (min-aspect-ratio: 9/10) and (max-height: 520px));   /* a phone on its side */
+@custom-variant snug (@media (max-aspect-ratio: 9/10) and (max-height: 740px));    /* small phones, and bigger ones while the browser shows its bars */
+@custom-variant short (@media (max-aspect-ratio: 9/10) and (max-height: 620px));   /* the smallest phones */
+
+@font-face { font-family: 'Faculty Glyphic'; src: url('./assets/fonts/faculty-glyphic.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('./assets/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
+
+/* Two accents, one per mode. Roles below point into these scales. */
+@theme {
+  --color-sky-50: #eff7fe; --color-sky-100: #ddeefc; --color-sky-200: #beddf9; --color-sky-300: #95c7f2;
+  --color-sky-400: #6bade4; --color-sky-500: #4190cd; --color-sky-600: #2073ae; --color-sky-700: #0c5a8d;
+  --color-sky-800: #07446d; --color-sky-900: #073250; --color-sky-950: #041e31;
+  --color-ember-50: #fef4f0; --color-ember-100: #fee7dd; --color-ember-200: #ffcfb9; --color-ember-300: #feae89;
+  --color-ember-400: #ff925c; --color-ember-500: #ff7b3a; --color-ember-600: #d65c04; --color-ember-700: #a54400;
+  --color-ember-800: #7f3300; --color-ember-900: #5c2505; --color-ember-950: #381705;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--border);
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f1f4f6; --surface: #ffffff; --text: #0d151a; --muted: #56636a; --accent: #0c5a8d; --border: #cfd5d9;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0a08; --surface: #17100d; --text: #f4ead9; --muted: #a89a86; --accent: #ff7b3a; --border: #2b1e17;
+}
+
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+/* text waits for the new colour to reach it */
+main, main * { transition: color 0.35s 0.45s; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+nav :focus-visible { outline-offset: 1px; }
+
+/* Headings. */
+.display { font-family: 'Faculty Glyphic', Georgia, serif; font-weight: 400; }
+.name { font-size: 29.5vw; letter-spacing: 0; }
+@media (min-aspect-ratio: 9/10) { .name { font-size: min(15.4vw, 30svh); } }
+
+/* The real pointer only disappears once ours is running. */
+.has-cursor, .has-cursor * { cursor: none !important; }
+
+/* A whisper of grain keeps the wide gradients from banding. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+.glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent); }
+:root[data-theme='dark'] .glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent); }
+/* The sky over Noida, from the ground up: night, day, first light, and the hour before sunset. */
+.sky { background: linear-gradient(to top, var(--low), var(--mid) 34%, transparent 96%); }
+.sky-night { --low: #b4c9da; --mid: #d3dfe8; } .sky-day { --low: #dcebf5; --mid: #c5dff0; } .sky-first { --low: #fbdccd; --mid: #f0e6e6; } .sky-gold { --low: #ffd3a4; --mid: #f8e3cf; }
+:root[data-theme='dark'] { .sky-night { --low: #2a1a18; --mid: #150f10; } .sky-day { --low: #7f5a42; --mid: #452e22; } .sky-first { --low: #7d4636; --mid: #33201b; } .sky-gold { --low: #a34a1a; --mid: #431f10; } }
+/* First light behind the year ahead: a half circle of light that stops at the curve of the horizon, 40vmax down. */
+.sun {
+  --bow: 100vmax;
+  background: radial-gradient(46vmax 40vmax at 50% 40vmax, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--accent) 12%, transparent) 42%, transparent);
+  mask-image: radial-gradient(circle var(--bow) at 50% calc(40vmax + var(--bow)), transparent calc(100% - 1px), #000 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+
+/* Floating glass: see-through, with what is behind it blurred. */
+.glass {
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+}
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.glyph { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.glyph-draw { stroke-width: 1.2; stroke-dasharray: 70; animation: draw 0.9s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .glyph-draw { animation: none; } }
+.liquid { border: 0; background: linear-gradient(color-mix(in srgb, var(--surface) 34%, transparent), color-mix(in srgb, var(--surface) 62%, transparent) 60%); }
+.glyph-line { animation: line 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes line { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .glyph-line { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { .liquid { background: var(--surface); } }
+
+/* A drop of the other theme. */
+.pour { color: var(--color-ember-500); background: radial-gradient(circle at 34% 28%, #3a2a20, #0e0a08 58%); }
+:root[data-theme='dark'] .pour { color: var(--color-sky-700); background: radial-gradient(circle at 34% 28%, #fff, #dfe7ec 78%); }
+
+/* While the page fills: the old theme is a picture, the new one is live and clipped to the waterline, the pointer stays on top. */
+.rim { clip-path: polygon(0 0, 0 0, 0 0); }
+.pouring .rim { view-transition-name: rim; }
+.pouring .splash { view-transition-name: splash; }
+.pouring .pointer { view-transition-name: pointer; }
+.pouring main, .pouring main * { transition: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { clip-path: polygon(0 0, 0 0, 0 0); }
+::view-transition-old(rim), ::view-transition-old(splash), ::view-transition-old(pointer) { display: none; }
+
+/* The letters stretch upwards from the line they stand on. */
+[data-sing], [data-ghost] { transform-origin: 50% var(--floor, 80%); }
+
+/* The round photo: over the name on wide screens, beside the figure's head on tall ones. Its ring reaches a fifth further out. */
+.portrait { left: clamp(20px, 5.5vw, 56px); top: clamp(42px, 7.4svh, 104px); width: clamp(88px, 27vw, 220px); }
+@media (min-aspect-ratio: 9/10) { .portrait { left: calc(clamp(18px, 5vw, 84px) + 2vw); top: max(13svh, 92px); width: min(21vw, 36svh); } }
+@media (min-aspect-ratio: 9/10) and (max-height: 619px) { .portrait { top: 7svh; width: 29svh; } }
+
+/* The way in: what is not dust waits, and comes in its turn once the name is written. */
+.enter { transition: opacity 0.9s ease-out var(--at, 0s), translate 1.1s cubic-bezier(0.16, 0.9, 0.3, 1) var(--at, 0s), color 0.35s 0.45s; }
+@media (min-aspect-ratio: 9/10) { span.enter { display: inline-block; } }
+.dawn { transition: opacity 2.4s ease-out; }
+:root[data-intro='wait'] .enter { opacity: 0; translate: 0 var(--from, 22px); pointer-events: none; transition: none; }
+:root[data-intro='wait'] .dawn { opacity: 0.25; }
+:root[data-intro='wait'] [data-still] { visibility: hidden; }
+
+/* Hell yeah: letters as wide as the page, with room for the guide at the end of the line. */
+.yeah { left: 4vw; font-size: min(36vw, 20svh); letter-spacing: -0.02em; }
+@media (min-aspect-ratio: 9/10) { .yeah { left: clamp(14px, 4.4vw, 78px); font-size: min(18vw, 44svh); } }
+.why { bottom: max(9svh, 96px); }
+@media (max-aspect-ratio: 9/10) and (max-height: 640px) { .why { bottom: 82px; font-size: 1rem; line-height: 1.4; } }
+@media (min-width: 1024px) { .why { bottom: 7svh; } }
+@media (min-aspect-ratio: 9/10) and (max-height: 520px) { .why { top: 7svh; bottom: auto; } }
+main [data-why] { transition: color 0.45s; }
+[data-why][data-lit='1'] { color: var(--text); }
+[data-why][data-lit='1']:last-child { color: var(--accent); }
+.damn { left: clamp(18px, 34vw, 620px); }
+.clear { text-shadow: 0 0 5px var(--bg), 0 0 5px var(--bg), 0 0 12px var(--bg), 0 0 12px var(--bg); }   /* dust keeps clear of small type */
+@media (max-aspect-ratio: 9/10) { .damn { left: 9vw; } }
+
+/* A photo and its story: one above the other on a tall screen, side by side on a wide one. */
+.shot { align-content: center; gap: 22px; padding: 74px 0 98px; }
+.shot .frame { --a: min(var(--r), 1.35); width: min(100vw, 46svh * var(--a)); aspect-ratio: var(--a); justify-self: center; }
+@media (min-aspect-ratio: 9/10) {
+  .shot { grid-auto-flow: column; justify-content: center; align-items: end; gap: 2.8vw; padding: 158px 5vw 28px; }
+  .shot .frame { --a: var(--r); width: min(60vw, 66svh * var(--a)); }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 620px) { .shot { gap: 18px; padding-top: 62px; } .shot .frame { width: min(100vw, 38svh * var(--a)); } }
+@media (min-aspect-ratio: 9/10) and (max-width: 1023.98px), (min-aspect-ratio: 9/10) and (hover: none) { .shot { padding: 88px 5vw 98px; } }   /* the navbar is at the bottom here */
+@media (min-aspect-ratio: 9/10) and (max-height: 520px) { .shot { padding: 46px 5vw 86px; } .shot .frame { width: min(46vw, 60svh * var(--a)); } }
+
+/* Contact */
+.reach { transition: color 0.35s 0.45s; }
+.reach [data-word] { transition: color 0.3s, translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reach[data-dim='1'] [data-word] { color: var(--muted); }
+.reach a:hover [data-word], .reach a:focus-visible [data-word] { color: var(--accent); }
+.reach [data-icon] { transition: opacity 0.3s, scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reach[data-dim='1'] [data-icon] { opacity: 0.4; }
+.reach a:hover [data-icon], .reach a:focus-visible [data-icon] { scale: 1.12; }
+.reach a:active [data-icon] { scale: 0.94; }
+[data-about] { opacity: 0; }
+[data-say], [data-about] { transition: opacity 0.3s; }
+[data-over='0'] [data-say], [data-over='1'] [data-say], [data-over='2'] [data-say] { opacity: 0; }
+[data-over='0'] [data-about='0'], [data-over='1'] [data-about='1'], [data-over='2'] [data-about='2'] { opacity: 1; }
+[data-you] input:focus-visible { outline: none; }
+.keep { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent) 70%, transparent); }   /* the place that is kept for you */
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 55% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
