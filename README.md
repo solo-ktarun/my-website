@@ -10,17 +10,17 @@ Live at [solo-ktarun.vercel.app](https://solo-ktarun.vercel.app)
 
 | Section | What happens |
 | --- | --- |
-| **Home** | My name, with a last letter that is still dust. A portrait made of particles, a round mirror photo and the soundtrack. |
-| **Now** | Each thing that has my attention is an orbit, and its words ride along it. |
-| **Hell yeah** | A line that gets loud, then goes flat when I don't give a damn. |
-| **Photos** | Eleven photos, each with its own short story. The dust around them takes on their colours. |
-| **Journey** | A road through the years. This year's last digit stays dust until New Year. |
-| **Noida** | A city of dust goes through a whole day and stops at the light in Noida right now. |
-| **Principles** | An arcade that is built while you walk on it, one arch for each principle. |
-| **Where to next** | A paper map of the world that closes into a globe. |
-| **Contact** | The globe falls apart, and visitors write their own name with its dust. |
+| **Home** | My name, with a last letter that is still dust. A portrait made of particles, a round mirror photo and the soundtrack. As you scroll, the mirror opens until you are inside it, the lines are read one by one, and the picture falls apart into the dust of Now. |
+| **Now** | The dust closes into one ring around the word, and the ring tilts into the first orbit. Each thing that has my attention is an orbit, its words ride along it, and a hand can spin them. At the end the orbits unroll into the line of Hell yeah. |
+| **Hell yeah** | The line opens into three strands, and the words time, attention and energy ride on them until they are twisted into one. The big letters jump out of it, what excites me rides along it, and the noise crowds in and is dropped. The quiet line that is left becomes the top edge of the first photo, which pours down from it. |
+| **Photos** | Eleven photos, each with its own short story. Every photo turns into the next one grain by grain, in a way that fits it: a gate swings open, a road rushes past, flowers bloom, a cube turns. Press one and it opens large, with all the others below it. The last sunset runs out into the horizon of Journey. |
+| **Journey** | The years stand on a road, and each one is made from the dust of the one before. The same few hundred strokes are quiet rain in 2023, needles that find one direction in 2024, construction lines in 2025, noise that goes silent in 2026 and first light in 2027. The small me is small at the start and grows up on the way. The light of the last year comes down as the towers of Noida. |
+| **Noida** | The small me walks through one whole day in the city. The camera follows, moves in to the windows, where every one has something of its own and one never goes dark, and steps back at night, when the lit windows write "home". It ends at the light in Noida right now. Take the sun and drag it, and the day follows. On the way out the towers come apart, and their pieces become the first stones of Principles. |
+| **Principles** | An arcade that is built while the small me walks on it, one arch for each principle. The camera reaches each one in its own way: it looks back, looks up at the wooden support, goes in close to the one stone that is out of line, and steps back at the end to show the whole walk. The pointer is a lamp that shows the chisel marks. The crooked stone can be put right with a click, or the scroll does it. On the way out the stones lie down and become the map of Where to next. |
+| **Where to next** | A paper map of the world, mostly still blank. Many roads could start from home, and only the one he walks gets drawn. The pointer is a lantern that shows a little of what is not known yet. The paper gives way where he puts his weight, words stand up from it letter by letter, and when he walks past the edge, new paper is laid under his feet. Then it is sewn into a globe that visitors can spin. |
+| **Contact** | The globe sinks until its top is a hill, and he stands at home under a sky that turns around his star. The dust draws a star for the visitor and the lines from both to the three links. Visitors write their name under their star and the dust writes it with them. Pressing a link sends a hello along the lines and copies it. |
 
-A tiny me walks through all of it. A tap leads to the next section. Holding for two seconds brings a surprise.
+A tiny me walks through all of it. A tap leads to the next section, and at the end back through all of it to the start. Holding for two seconds brings a surprise.
 
 ## Run it
 
@@ -64,10 +64,14 @@ Everything you would want to edit sits in a short list in `src/App.jsx`. Search 
 | To change | Search for |
 | --- | --- |
 | What has my attention now | `const NOW` |
+| The glass on the navbar, the panes and the labels | `.glass` in `src/index.css` |
+| What excites me, and the noise | `RIDERS =` and `const NOISE` |
 | A photo or its story | `const PHOTOS` |
+| How one photo turns into the next | `const HOW` and `MORPH_VERT` |
 | A year | `YEARS =` |
 | A principle | `RULES =` |
 | Instagram, GitHub, Discord | `REACH =` |
+| What the letters of the name are made of | `const MADE` and `MADE_FRAG` |
 
 ### Add a photo and its story
 
@@ -85,11 +89,11 @@ Everything you would want to edit sits in a short list in `src/App.jsx`. Search 
    ['my-photo', 'Name', 'What is in the photo', 'Your story.', 1.333],
    ```
 
-That is all. The section makes room for it.
+That is all. The section makes room for it. The dust drifts across from the photo before it. If you want another way in, add one of the words in `HOW` at the end of the line, such as `'bloom'` or `'cube'`.
 
 ### Add a year
 
-Add a line to `YEARS`. The last line is always the year ahead, the one on the horizon.
+Add a line to `YEARS`. The last line is always the year ahead, the one on the horizon. The word at the end of a line says what that year is like (`SCENES`). You can leave it out. If the year before it is not the year ahead any more, change its word from `'light'` to another one.
 
 ```js
 ['2028', 'A short title.', 'One or two sentences.'],
@@ -99,18 +103,27 @@ Add a line to `YEARS`. The last line is always the year ahead, the one on the ho
 
 Dark mode is near-black brown with ember orange. Light mode is cloud white with sky blue. Each accent has its own scale from 50 to 950 at the top of `src/index.css`, followed by the roles: background, surface, text, muted text, accent and border.
 
+### Changing the theme
+
+The page changes between dark and light by going through the dust: the page comes apart at the switch, its grains rush past, and the page in the other colours comes closer. On a computer, point at Theme in the navbar and pull the round window, or press Theme. On a phone, tap the switch.
+
 ## Weak devices and accessibility
 
 - Weak devices start with fewer particles and a lower resolution. If frames still drop, the site removes more by itself.
 - Without WebGL, everything is still there as plain text and photos.
 - With reduced motion switched on, the page stops drifting and the opening is skipped.
-- Everything can be reached with the keyboard.
+- Everything can be reached with the keyboard, and screen readers find every text, also the ones that are not on the screen yet.
+- A link can open any section, for example `/#photos`. Reloading the page or turning a phone keeps your place.
 - The soundtrack loads and plays only when someone presses play.
 - The name a visitor types in Contact stays in their browser.
 
 ## Put it online
 
-`vercel.json` already has the right settings for [Vercel](https://vercel.com). Import this repository there, or drop the folder on [vercel.com/drop](https://vercel.com/drop).
+`vercel.json` already has the right settings for [Vercel](https://vercel.com), which builds the site itself. Use this folder, unzipped.
+
+- **Try it first:** sign in and drop the folder on [vercel.com/drop](https://vercel.com/drop). That always makes a new project with its own address, so the live site stays as it is.
+- **Update the live site:** open its project in the Vercel dashboard and drop the folder onto it. It goes live at the same address. If that project is connected to GitHub, put these files in its repository instead: a branch gets a test address, the main branch goes live.
+- **Go back:** Instant Rollback on the project's overview brings the previous version back.
 
 ## Credits
 
