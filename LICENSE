@@ -1,19 +1,49 @@
-Copyright (c) 2026 Tarun Kumar
+TARUN KUMAR
+Still becoming.
 
-All rights reserved.
+Copyright (c) 2026 Tarun Kumar. All rights reserved.
 
-No permission is granted to copy, modify, distribute, sublicense, publish, or commercially exploit this software or its contents without prior written permission from the copyright holder.
+    . .  .   .    .     .      .       .      .     .    .   .  . .
 
-This is a private repository. Being given access to it, or being able to see the finished website, does not constitute a license to reuse or redistribute the work.
 
-"Contents" includes the code, design, texts, stories, photographs, portraits, and the 3D figure of Tarun Kumar.
+1. WHAT THIS IS
 
-Third-party material
+   My personal website, and everything it is made from: my words, my photos
+   and the small me who walks through it. It is not a template.
 
-The following is not owned by Tarun Kumar and is not covered by this notice. It stays under the terms of its own owners:
+2. WHAT IS MINE
 
-- Fonts: Faculty Glyphic and Hanken Grotesk, SIL Open Font License 1.1 (see src/assets/fonts/OFL.txt)
-- Soundtrack: src/assets/soundtrack.mp3, all rights reserved by its owners
-- Logos: Instagram, GitHub, and Discord, trademarks of their owners
-- Map data: Natural Earth, public domain
-- Packages installed through npm, each under its own license
+   This licence covers "the work": the code, the design, the motion, the
+   texts, the stories, the photographs, the portraits, the 3D figure of
+   Tarun Kumar and the pictures in the README. Part 5 lists what is not mine.
+
+3. WHAT YOU MAY DO
+
+   Visit the website and share its link.
+
+4. WHAT NEEDS MY WRITTEN PERMISSION FIRST
+
+   Everything else. Without prior written permission from the copyright
+   holder, nobody may copy, modify, distribute, sublicense, publish or
+   commercially exploit the work, or any part of it.
+
+   Being able to see the website, or being given access to this repository,
+   is not a licence to reuse or redistribute the work.
+
+5. WHAT IS NOT MINE
+
+   These belong to their own owners, stay under their own terms, and are not
+   covered by this licence:
+
+   Fonts        Faculty Glyphic and Hanken Grotesk, SIL Open Font License 1.1
+                (see src/assets/fonts/OFL.txt)
+   Soundtrack   src/assets/soundtrack.mp3, all rights reserved by its owners
+   Logos        Instagram, GitHub and Discord, trademarks of their owners
+   Map data     Natural Earth, public domain
+   Packages     everything installed through npm, each under its own licence
+
+
+    . .  .   .    .     .      .       .      .     .    .   .  . .
+
+To ask for permission, use the links in the Contact section:
+https://solo-ktarun.vercel.app/#contact

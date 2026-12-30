@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Privacy — Tarun Kumar</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0e0a08" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      (function (d) {
+        var theme; try { theme = localStorage.getItem('theme'); } catch (e) { /* private window */ }
+        d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.live = '';
+        document.querySelector('meta[name=theme-color]').content = d.dataset.theme === 'dark' ? '#0e0a08' : '#f1f4f6';
+      })(document.documentElement);
+    </script>
+    <link rel="preload" href="/src/assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body>
+    <main class="lost plain">
+      <h1 class="display">Privacy</h1>
+      <p>No accounts, no ads, no cookies.</p>
+      <!-- counts --><p>Visits are counted with Vercel Web Analytics. It notes the page, the site you came from, your country, region and city, and your device and browser. None of it is tied to you or your IP address, and it can’t follow you to other sites. After 24 hours it no longer knows you were here before.</p><!-- /counts -->
+      <!-- errors --><p>When something breaks, a short report goes to Sentry: what broke, on which page and in which browser. Like every request on the internet, it shows your IP address to the server that receives it.</p><!-- /errors -->
+      <p>Your browser remembers the light or dark theme and that you have seen the opening. The name you type in Contact never leaves it.</p>
+      <a class="glass pill" href="/#contact">Back to Contact</a>
+    </main>
+  </body>
+</html>

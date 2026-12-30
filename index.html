@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Tarun Kumar — Still becoming</title>
+    <title>Tarun Kumar — Developer &amp; Designer in Noida</title>
     <meta name="description" content="A personal corner of the internet. Tarun Kumar, from Noida: what I'm learning, what I'm building, and who I'm becoming." />
     <meta name="author" content="Tarun Kumar" />
     <link rel="canonical" href="https://solo-ktarun.vercel.app/" />
     <meta name="theme-color" content="#0e0a08" />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <!-- what people see when the link is shared -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://solo-ktarun.vercel.app/" />
@@ -22,25 +23,61 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
-      /* the right colours before anything is drawn */
+      /* Before anything is drawn: the right colours, and whether the way in is played. It plays once a visit, a short one for people who have been here before,
+         and never for a link to a section. If the page itself does not arrive, nothing stays hidden. */
       (function (d) {
-        var t; try { t = localStorage.getItem('theme'); } catch (e) { /* private window */ }
-        d.dataset.theme = t || d.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        var bar = document.querySelector('meta[name=theme-color]'), back = d.dataset.theme === 'dark' ? '#0e0a08' : '#f1f4f6';
-        d.style.background = back; if (bar) bar.content = back;
+        var has = function (q) { return matchMedia(q).matches; }, theme, before, inside;
+        try { theme = localStorage.getItem('theme'); before = localStorage.getItem('came-before'); inside = sessionStorage.getItem('came-in'); } catch (e) { /* private window */ }
+        d.dataset.theme = theme || d.dataset.theme || (has('(prefers-color-scheme: dark)') ? 'dark' : 'light');
+        document.querySelector('meta[name=theme-color]').content = d.dataset.theme === 'dark' ? '#0e0a08' : '#f1f4f6';
+        if (has('(prefers-reduced-motion: reduce)') || !/[?&]intro/.test(location.search) && (inside || /^#(now|energy|photos|journey|noida|principles|next|contact)$/.test(location.hash))) return;
+        d.dataset.intro = 'wait'; if (before) d.dataset.again = '';
+        setTimeout(function () { if (!('live' in d.dataset)) delete d.dataset.intro; }, 8000);
       })(document.documentElement);
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://solo-ktarun.vercel.app/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://solo-ktarun.vercel.app/#person",
+          "name": "Tarun Kumar",
+          "alternateName": "solo-ktarun",
+          "url": "https://solo-ktarun.vercel.app/",
+          "image": "https://solo-ktarun.vercel.app/share.jpg",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Noida",
+            "addressRegion": "Uttar Pradesh",
+            "addressCountry": "IN"
+          },
+          "sameAs": ["https://github.com/solo-ktarun", "https://www.instagram.com/solo.ktarun/", "https://discord.com/users/941023352443797637"]
+        }
+      }
     </script>
     <link rel="preload" href="/src/assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- without JavaScript nothing can move, so the page becomes one plain column with every word and photo -->
+    <noscript><style>
+      main canvas, main svg, main button, main [aria-hidden='true'], main [role='img']:empty, main .glass:empty, header { display: none !important; }
+      main, main * { position: static !important; visibility: visible !important; opacity: 1 !important; transform: none !important; translate: none !important; scale: none !important; height: auto !important; min-height: 0 !important; margin-top: 0 !important; overflow: visible !important; clip-path: none !important; mask: none !important; white-space: normal !important; width: auto !important; max-width: 100% !important; }
+      main div, main section, main figure, main ul { display: block !important; } main h1, main h2 { font-size: 3.4rem !important; line-height: 1.05 !important; }
+      main > * { max-width: 640px !important; margin: 0 auto !important; padding: 40px 24px 0 !important; }
+      main h1, main h2, main h3, main p, main li { margin: 0 0 14px !important; text-align: left !important; }
+      main h1[aria-label]::before, main h2[aria-label]::before, main h3[aria-label]::before { content: attr(aria-label); }
+      main figure { margin: 0 0 40px !important; } main img { display: block; width: auto !important; max-width: 100% !important; margin-bottom: 14px; border-radius: 16px; } main a img { width: 40px !important; border-radius: 0; } main h1 > *, main h3[aria-label] > *, main form, main label, main .sound, main .frame { display: none !important; }
+    </style></noscript>
   </head>
   <body>
     <canvas id="first-dust" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
     <script>
       /* on slow internet: a little loose dust while the page itself is still on its way */
       (function (c) {
-        var g = c.getContext('2d'), dark = document.documentElement.dataset.theme === 'dark', still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+        var g = c.getContext('2d'), css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--text'), hot = css.getPropertyValue('--accent'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
         var w = c.width = innerWidth, h = c.height = innerHeight, n = Math.min(260, w * h / 4200), dots = [];
-        for (var i = 0; i < n; i++) dots.push([Math.random() * w, Math.random() * h, Math.random() * 6.28, i % 4 ? (dark ? '#f4ead9' : '#0d151a') : (dark ? '#ff7b3a' : '#0c5a8d'), 0.7 + Math.random()]);
+        for (var i = 0; i < n; i++) dots.push([Math.random() * w, Math.random() * h, Math.random() * 6.28, i % 4 ? ink : hot, 0.7 + Math.random()]);
         (function draw(now) {
           if (!c.isConnected) return;
           var t = (now - t0) / 1000; g.clearRect(0, 0, w, h); g.globalAlpha = Math.max(0, Math.min(1, (t - 0.4) / 1.5)) * 0.5;

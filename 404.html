@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nothing here — Tarun Kumar</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0e0a08" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      (function (d) {
+        var theme; try { theme = localStorage.getItem('theme'); } catch (e) { /* private window */ }
+        d.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.dataset.live = '';
+        document.querySelector('meta[name=theme-color]').content = d.dataset.theme === 'dark' ? '#0e0a08' : '#f1f4f6';
+      })(document.documentElement);
+    </script>
+    <link rel="preload" href="/src/assets/fonts/faculty-glyphic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body>
+    <canvas id="lost" aria-hidden="true"></canvas>
+    <main class="lost">
+      <h1 class="display">Nothing here.</h1>
+      <p>This address leads nowhere. The rest is one scroll away.</p>
+      <a class="glass pill" href="/">Back to the start</a>
+    </main>
+    <script>
+      /* The number is written in dust, and its last digit never gets finished, like the last letter of the name on Home. The pointer pushes the grains away. */
+      (function (c) {
+        var g = c.getContext('2d'), css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--dust'), hot = css.getPropertyValue('--accent');
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches, text = '404', dots = [], W, H, k, px = -999, py = -999, was = 0;
+        function set() {
+          W = innerWidth; H = innerHeight; k = Math.min(devicePixelRatio || 1, 2); c.width = W * k; c.height = H * k;
+          var size = Math.min(W * 0.5, H * 0.52), box = document.createElement('canvas'), x = box.getContext('2d'); box.width = W; box.height = H;
+          x.font = size + 'px "Faculty Glyphic", Georgia, serif'; x.textAlign = 'center'; x.fillText(text, W / 2, H * 0.4 + size * 0.36);
+          var last = W / 2 + x.measureText(text).width / 2 - x.measureText('4').width, ink2 = x.getImageData(0, 0, W, H).data, spots = [], many = W < 700 ? 1500 : 3200;
+          for (var n = 1; spots.length < many && n < 400000; n++) { var a = (n * 0.7548777 % 1) * W, b = (n * 0.5698403 % 1) * H; if (ink2[((b | 0) * W + (a | 0)) * 4 + 3] > 127) spots.push([a, b]); }
+          dots = spots.map(function (s, i) { var d = dots[i] || { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: 0.7 + Math.random() * 1.1, p: Math.random() * 6.28, hot: i % 4 === 0 }; d.tx = s[0]; d.ty = s[1]; d.loose = s[0] > last ? 0.25 + Math.random() : 0; return d; });
+          if (still) draw(0);
+        }
+        function draw(now) {
+          var dt = Math.min(0.05, (now - was) / 1000), t = now / 1000; was = now; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+          dots.forEach(function (d) {
+            var tx = d.tx + (d.loose ? Math.sin(t * 0.5 + d.p) * 26 * d.loose + 14 * d.loose : 0), ty = d.ty + (d.loose ? Math.cos(t * 0.4 + d.p * 2) * 22 * d.loose - 10 * d.loose : 0);
+            if (still) { d.x = tx; d.y = ty; } else {
+              var dx = d.x - px, dy = d.y - py, far = Math.hypot(dx, dy) || 1, push = far < 110 ? (1 - far / 110) * 2600 : 0;
+              d.vx += ((tx - d.x) * 34 + dx / far * push) * dt; d.vy += ((ty - d.y) * 34 + dy / far * push) * dt; var slow = Math.exp(-dt * 7); d.vx *= slow; d.vy *= slow; d.x += d.vx * dt; d.y += d.vy * dt;
+            }
+            g.globalAlpha = d.loose ? 0.75 : 0.95; g.fillStyle = d.hot ? hot : ink; g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.fill();
+          });
+          if (!still) requestAnimationFrame(draw);
+        }
+        addEventListener('resize', set); addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; }, { passive: true }); addEventListener('pointerdown', function (e) { px = e.clientX; py = e.clientY; }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', function () { px = py = -999; });
+        document.fonts.load('100px "Faculty Glyphic"', text).catch(function () {}).then(function () { set(); if (!still) requestAnimationFrame(draw); });
+      })(document.getElementById('lost'));
+    </script>
+  </body>
+</html>

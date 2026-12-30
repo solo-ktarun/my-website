@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://solo-ktarun.vercel.app/sitemap.xml
